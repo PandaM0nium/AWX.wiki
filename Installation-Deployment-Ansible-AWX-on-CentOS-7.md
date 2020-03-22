@@ -62,7 +62,14 @@
 
      * docker_compose_dir=/var/lib/awx
 
+  ### Open up firewall for http and https access
+  firewall-cmd --zone=public --add-masquerade --permanent
 
+  firewall-cmd --permanent --add-service=http
+
+  firewall-cmd --permanent --add-service=https
+
+  firewall-cmd --reload
   ### Run ansible playbook to deploy awx
    ansible-playbook -i inventory install.yml -vv
 
